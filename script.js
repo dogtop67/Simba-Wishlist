@@ -1,0 +1,44 @@
+const wishForm = document.querySelector('#wish-form');
+const wishName = document.querySelector('#wish-name');
+const wishLink = document.querySelector('#wish-link');
+const wishPrice = document.querySelector('#wish-price');
+const wishListContainer = document.querySelector('#wish-list-container');
+
+let wishes = [];
+wishForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const newWish = {
+        name: wishName.value.trim(),
+        link: wishLink.value.trim(),
+        price: wishPrice.value.trim()
+    };
+    wishes.push(newWish);
+    renderWishes();
+    saveToStorage();
+    wishForm.reset();
+});
+function renderWishes() {
+    wishListContainer.innerHTML = '';
+
+    for (let i = 0; i < wishes.length; i++) {
+        const wish = wishes[i];
+        wishListContainer.innerHTML += `
+            <div class="wish-item">
+                <h3>${wish.name}</h3>
+                ${wish.price ? `<p>${wish.price} грн</p>` : ''}
+                ${wish.link ? `<a class="shop-btn" target="_blank" href="${wish.link}">До магазину</a>` : ''}
+            </div>
+        `;
+    }
+}
+function saveToStorage() {
+    localStorage.setItem('wishlist', JSON.stringify(wishes));
+}
+function loadFromStorage() {
+    const savedWishes = localStorage.getItem('wishlist');
+    if (savedWishes) {
+        wishes = JSON.parse(savedWishes);
+    }
+    renderWishes();
+}
+loadFromStorage();
