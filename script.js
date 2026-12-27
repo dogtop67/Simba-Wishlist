@@ -5,6 +5,7 @@ const wishPrice = document.querySelector('#wish-price');
 const wishListContainer = document.querySelector('#wish-list-container');
 
 let wishes = [];
+
 wishForm.addEventListener('submit', function (event) {
     event.preventDefault();
     const newWish = {
@@ -17,6 +18,7 @@ wishForm.addEventListener('submit', function (event) {
     saveToStorage();
     wishForm.reset();
 });
+
 function renderWishes() {
     wishListContainer.innerHTML = '';
 
@@ -31,14 +33,16 @@ function renderWishes() {
         `;
     }
 }
+
 function saveToStorage() {
-    localStorage.setItem('wishlist', JSON.stringify(wishes));
+    localStorage.setItem('wishlist_html', wishListContainer.innerHTML);
 }
+
 function loadFromStorage() {
-    const savedWishes = localStorage.getItem('wishlist');
-    if (savedWishes) {
-        wishes = JSON.parse(savedWishes);
+    const savedHtml = localStorage.getItem('wishlist_html');
+    if (savedHtml) {
+        wishListContainer.innerHTML = savedHtml;
     }
-    renderWishes();
 }
+
 loadFromStorage();
